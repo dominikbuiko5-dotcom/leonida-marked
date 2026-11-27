@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEONIDA MARKET — GTA VI Fan Shop</title>
+<style>
+:root{--bg:#0b0d17;--panel:#151a29;--line:#293148;--pink:#ff4d9d;--cyan:#50e5dc;--text:#f6f7fb;--muted:#aab1c5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{height:74px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#0b0d17ed;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.logo{font-weight:900;letter-spacing:2px}.logo b{color:var(--pink)}nav{display:flex;gap:22px}nav a{color:#dce1ed;text-decoration:none;font-size:14px}nav a:hover{color:var(--cyan)}
+.cart{background:var(--pink);border:0;color:white;border-radius:22px;padding:11px 16px;font-weight:bold;cursor:pointer}
+.hero{padding:90px 8% 85px;min-height:390px;background:radial-gradient(ellipse at 75% 30%,#ff4d9d55,transparent 35%),radial-gradient(ellipse at 90% 90%,#50e5dc33,transparent 35%),linear-gradient(120deg,#17172c,#20203a 60%,#142c3c);position:relative;overflow:hidden}
+.hero:after{content:"LEONIDA";position:absolute;right:-20px;bottom:-38px;font-size:clamp(70px,16vw,190px);font-weight:900;color:#ffffff09;letter-spacing:-8px;white-space:nowrap}
+.hero-inner{max-width:680px;position:relative;z-index:1}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:4px;font-weight:bold}
+h1{font-size:clamp(45px,7vw,78px);line-height:.92;letter-spacing:-4px;margin:18px 0;text-transform:uppercase}h1 span{color:var(--pink)}
+.hero p{color:#d0d5e4;line-height:1.7;max-width:570px}.cta{display:inline-block;margin-top:18px;padding:14px 22px;background:linear-gradient(90deg,var(--pink),#ff8b79);border-radius:5px;color:white;text-decoration:none;font-weight:bold}
+main{padding:55px 7% 75px}.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:24px}
+h2{font-size:30px;margin:0 0 8px}.hint{color:var(--muted);font-size:14px;margin:0}
+#search{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:13px 15px;color:white;width:min(100%,280px);outline:none}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0 26px}
+.filter{border:1px solid var(--line);background:var(--panel);color:#dce1ed;border-radius:20px;padding:9px 14px;cursor:pointer}.filter.active,.filter:hover{background:var(--cyan);border-color:var(--cyan);color:#091018}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#ff4d9d88}
+.art{height:155px;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:900;letter-spacing:-2px;text-shadow:0 5px 25px #0008;background:linear-gradient(135deg,#47214e,#e84b88 60%,#f6a66b)}
+.art.cars{background:linear-gradient(135deg,#173b50,#168f9a,#b4d7a2)}.art.style{background:linear-gradient(135deg,#30204e,#7b5bd6,#f06aa9)}.art.food{background:linear-gradient(135deg,#5b321d,#d28b37,#f3d37b)}.art.tech{background:linear-gradient(135deg,#172e4a,#347ab0,#65d9df)}.art.fun{background:linear-gradient(135deg,#293b2c,#6a9c5e,#d7c36e)}
+.details{padding:17px}.category{font-size:10px;letter-spacing:2px;color:var(--cyan);font-weight:bold;text-transform:uppercase}.details h3{margin:8px 0}.details p{color:var(--muted);font-size:13px;line-height:1.5;min-height:38px;margin:0}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:16px}.price{font-size:20px;font-weight:bold}.add{background:#282f45;border:1px solid #3c4764;color:white;border-radius:5px;padding:9px 12px;cursor:pointer}.add:hover{background:var(--pink);border-color:var(--pink)}
+.notice{margin-top:34px;background:#141d2a;border-left:3px solid var(--cyan);padding:17px 19px;border-radius:5px;color:#c4ccdc;font-size:13px;line-height:1.6}
+footer{padding:25px 7%;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#828ba2;font-size:12px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--cyan);color:#071319;padding:12px 18px;border-radius:25px;font-weight:bold;opacity:0;pointer-events:none;transition:.2s;z-index:10}#toast.show{opacity:1}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){header{padding:0 4%;height:65px}nav{gap:10px}nav a{font-size:12px}.logo{font-size:14px}.grid{grid-template-columns:1fr}.hero{padding:70px 7%}.toolbar{align-items:flex-start}#search{width:100%}main{padding:42px 5%}}
+</style></head>
+<body>
+<header><div class="logo">LEONIDA <b>MARKET</b></div><nav><a href="#catalog">Каталог</a><a href="#about">О проекте</a></nav><button class="cart" onclick="showCart()">🛒 <span id="cartCount">0</span></button></header>
+<section class="hero"><div class="hero-inner"><div class="eyebrow">FAN-MADE GTA VI MARKETPLACE</div><h1>WELCOME TO<br><span>LEONIDA</span></h1><p>Витрина товаров и магазинов из мира Grand Theft Auto VI. Одежда, обувь, автомобили, тюнинг, электроника и еда — исследуй каталог в одном месте.</p><a class="cta" href="#catalog">ОТКРЫТЬ КАТАЛОГ ↓</a></div></section>
+<main id="catalog">
+<div class="toolbar"><div><h2>Каталог Леониды</h2><p class="hint">Выбери категорию или найди товар по названию</p></div><input id="search" placeholder="🔎 Поиск по каталогу..." oninput="render()"></div>
+<div class="filters" id="filters"></div><div class="grid" id="grid"></div>
+<div class="notice" id="about"><b>Важно:</b> это фанатский демонстрационный сайт, не официальный магазин Rockstar Games. Названия некоторых магазинов взяты из опубликованных игровых справочников; карточки товаров и цены здесь примерные и не являются подтверждёнными внутриигровыми ценами. Покупки, оплата и доставка не работают.</div>
+</main>
+<footer><span>LEONIDA MARKET © 2026</span><span>Неофициальный фан-проект по GTA VI</span></footer><div id="toast"></div>
+<script>
+const items=[
+{n:"Уличная футболка",c:"Одежда",s:"Slinger",d:"Повседневный стиль для прогулок по Vice City.",p:"$35",e:"👕",k:"style"},
+{n:"Спортивный комплект",c:"Одежда",s:"Alpha Sports",d:"Спортивная одежда из мира Леониды.",p:"$85",e:"🏃",k:"style"},
+{n:"Летние кроссовки",c:"Обувь",s:"Podium Sports",d:"Обувь для жарких улиц и пляжей.",p:"$70",e:"👟",k:"style"},
+{n:"Солнцезащитные очки",c:"Аксессуары",s:"Аксессуары",d:"Заверши свой образ в стиле Vice City.",p:"$45",e:"🕶️",k:"style"},
+{n:"Спортивное купе",c:"Автомобили",s:"Leonida Motors",d:"Стильный автомобиль для поездок по городу.",p:"$48,000",e:"🏎️",k:"cars"},
+{n:"Классический байк",c:"Автомобили",s:"Two Wheel Fury",d:"Мотоцикл для городских и загородных дорог.",p:"$12,500",e:"🏍️",k:"cars"},
+{n:"Новый цвет кузова",c:"Тюнинг",s:"Pay 'n' Spray",d:"Измени внешний вид своего автомобиля.",p:"$500",e:"🎨",k:"cars"},
+{n:"Спортивные диски",c:"Тюнинг",s:"Мастерская",d:"Обнови внешний вид колёс.",p:"$1,200",e:"🛞",k:"cars"},
+{n:"Смартфон",c:"Электроника",s:"Tech Point",d:"Гаджет для повседневной жизни в Леониде.",p:"$650",e:"📱",k:"tech"},
+{n:"Наушники",c:"Электроника",s:"Tech Point",d:"Слушай музыку в дороге.",p:"$120",e:"🎧",k:"tech"},
+{n:"Бургер",c:"Еда и напитки",s:"Burger Shot",d:"Классический перекус во время прогулки.",p:"$12",e:"🍔",k:"food"},
+{n:"Тако",c:"Еда и напитки",s:"Taco Bomb",d:"Быстрый перекус в мексиканском стиле.",p:"$9",e:"🌮",k:"food"},
+{n:"Холодный напиток",c:"Еда и напитки",s:"24/7",d:"Освежись в жаркую погоду.",p:"$4",e:"🥤",k:"food"},
+{n:"Сувенир Vice City",c:"Сувениры",s:"The Wonder Whale",d:"Памятная вещь из солнечного города.",p:"$25",e:"🌴",k:"fun"},
+{n:"Коллекционная карточка",c:"Коллекции",s:"Коллекционные находки",d:"Небольшой предмет для коллекции.",p:"$15",e:"🃏",k:"fun"},
+{n:"Пляжная сумка",c:"Аксессуары",s:"Nifty Threads",d:"Летний аксессуар для поездки на побережье.",p:"$30",e:"👜",k:"style"}
+];
+const cats=["Все","Одежда","Обувь","Аксессуары","Автомобили","Тюнинг","Электроника","Еда и напитки","Сувениры","Коллекции"];let active="Все",cart=[];
+function renderFilters(){document.getElementById("filters").innerHTML=cats.map(c=>`<button class="filter ${c===active?"active":""}" onclick="active='${c}';renderFilters();render()">${c}</button>`).join("")}
+function render(){const q=document.getElementById("search").value.toLowerCase();const list=items.filter(x=>(active==="Все"||x.c===active)&&[x.n,x.c,x.s,x.d].join(" ").toLowerCase().includes(q));document.getElementById("grid").innerHTML=list.length?list.map((x)=>`<article class="card"><div class="art ${x.k}">${x.e}</div><div class="details"><div class="category">${x.c} · ${x.s}</div><h3>${x.n}</h3><p>${x.d}</p><div class="row"><span class="price">${x.p}</span><button class="add" onclick="add('${x.n.replace(/'/g,"\\'")}')">В корзину</button></div></div></article>`).join(""):'<p style="color:#aab1c5">Ничего не найдено. Попробуй другой запрос.</p>'}
+function add(n){cart.push(n);document.getElementById("cartCount").textContent=cart.length;toast(n+" добавлен в корзину")}
+function showCart(){alert(cart.length?"Демонстрационная корзина:\\n"+cart.join("\\n"):"Корзина пока пустая.")}
+function toast(t){const el=document.getElementById("toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1700)}
+renderFilters();render();
+</script></body></html>
